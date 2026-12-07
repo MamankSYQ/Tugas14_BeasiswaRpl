@@ -19,24 +19,38 @@ class PengajuanServiceTest {
         assertEquals(1, service.ajukan(valid()));
     }
 
-    @Test
+    @Test // UT-1 / TC-001
     void namaKosong_ditolak() {
         Pengajuan p = valid();
         p.setNama(" ");
         assertThrows(IllegalArgumentException.class, () -> service.ajukan(p));
     }
 
-    @Test
-    void emailTidakValid_ditolak() {
+    @Test // UT-2 / TC-002
+    void nimKosong_ditolak() {
         Pengajuan p = valid();
-        p.setEmail("budi-at-mail");
+        p.setNim("");
         assertThrows(IllegalArgumentException.class, () -> service.ajukan(p));
     }
 
-    @Test
-    void ipkDiLuarRentang_ditolak() {
+    @Test // UT-3 / TC-003
+    void emailTidakValid_ditolak() {
         Pengajuan p = valid();
-        p.setIpk(4.5);
+        p.setEmail("budi123");
+        assertThrows(IllegalArgumentException.class, () -> service.ajukan(p));
+    }
+
+    @Test // UT-4 / TC-004
+    void ipkDiBawahNol_ditolak() {
+        Pengajuan p = valid();
+        p.setIpk(-1.34);
+        assertThrows(IllegalArgumentException.class, () -> service.ajukan(p));
+    }
+
+    @Test // UT-5 / TC-005
+    void ipkDiAtasEmpat_ditolak() {
+        Pengajuan p = valid();
+        p.setIpk(4.76);
         assertThrows(IllegalArgumentException.class, () -> service.ajukan(p));
     }
 }
